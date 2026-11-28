@@ -73,7 +73,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
 .zoom{cursor:zoom-in}
 .note{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:20px;font-size:15px}
 .note b{color:var(--ink)}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .menu div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .menu .ui{margin-bottom:6px}
 .menu p{margin:0;font-size:15px;color:var(--mute)}
@@ -136,6 +136,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
     <a href="#geocercas">Geocercas</a>
     <a href="#alertas">Alertas por correo</a>
     <a href="#bandeja">Bandeja de alertas</a>
+    <a href="#eventos">Eventos</a>
     <a href="#reportes">Reportes</a>
     <a href="#cuenta">Tu cuenta</a>
     <a href="#operacion" class="mod">Operación</a>
@@ -168,6 +169,7 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
         <div><span class="ui">Mapa en vivo</span><p>Dónde está cada unidad en este momento.</p></div>
         <div><span class="ui">Historial</span><p>Los viajes de un día y la repetición del recorrido.</p></div>
         <div><span class="ui">Reportes</span><p>Km, viajes, paradas y alertas, para ver o descargar en Excel o CSV.</p></div>
+        <div><span class="ui">Eventos</span><p>Todo lo que hizo una unidad: visitas, paradas largas, entradas y salidas de zonas.</p></div>
         <div><span class="ui">Alertas</span><p>Tu bandeja, tus avisos por correo y tus geocercas.</p></div>
         <div><span class="ui">☾</span><p>Cambia la pantalla a modo claro u oscuro.</p></div>
         <div><span class="ui">Salir</span><p>Cierra tu sesión.</p></div>
@@ -295,6 +297,37 @@ dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;
           <li>Toca <b>Leída</b> cuando la revises, o <b>Marcar todas como leídas</b> para limpiar la bandeja.</li>
         </ol>
         <figure><div class="phone zoom" data-src="img/07_bandeja.jpg" style="max-width:240px;margin:auto"><img src="img/07_bandeja.jpg" alt="Bandeja en el celular"></div><figcaption>En el celular</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="eventos" data-k="eventos visitas a lugares parada larga detenida sin señal exceso de velocidad entradas salidas zona aeropuerto hotel">
+      <h2>Eventos</h2>
+      <p class="lead">La bitácora de cada unidad. EkMira anota sola lo que pasó: a qué lugares llegó y cuánto tiempo estuvo, dónde se quedó parada mucho rato y cuándo entró o salió de tus zonas.</p>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li>Toca <span class="ui">Eventos</span> y elige la <b>Unidad</b>.</li>
+            <li>En <b>Periodo</b> elige <b>Hoy</b>, <b>Ayer</b>, <b>Últimos 7 días</b>, <b>Este mes</b> u <b>Otras fechas</b>.</li>
+            <li>Toca un filtro para ver solo ese tipo de evento. El número junto a cada uno te dice cuántos hubo en el periodo.</li>
+            <li>En cada evento, <b>Ver en historial</b> te lleva al recorrido de ese momento y <b>Mapa</b> te muestra el lugar.</li>
+          </ol>
+          <div class="scroll"><table>
+            <thead><tr><th>Filtro</th><th>Qué te muestra</th></tr></thead>
+            <tbody>
+              <tr><td>Alertas</td><td>Solo los eventos que conviene revisar</td></tr>
+              <tr><td>Todos</td><td>Todo lo que pasó en el periodo</td></tr>
+              <tr><td>Visitas a lugares</td><td>Cuándo llegó a un lugar conocido, como el aeropuerto o un hotel, y cuánto tiempo estuvo</td></tr>
+              <tr><td>Parada larga</td><td>Cuánto tiempo estuvo detenida fuera de un lugar conocido</td></tr>
+              <tr><td>Entradas a zona y Salidas de zona</td><td>Cuándo entró o salió de tus geocercas</td></tr>
+              <tr><td>Exceso de velocidad</td><td>Cuándo rebasó el límite</td></tr>
+              <tr><td>Sin señal</td><td>Cuándo el equipo dejó de reportar</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="phones">
+          <figure><div class="phone zoom" data-src="img/09_eventos_todos.jpg"><img src="img/09_eventos_todos.jpg" alt="Eventos con filtros y visitas a lugares"></div><figcaption>Filtros y visitas</figcaption></figure>
+          <figure><div class="phone zoom" data-src="img/09_eventos_paradas.jpg"><img src="img/09_eventos_paradas.jpg" alt="Paradas largas"></div><figcaption>Paradas largas</figcaption></figure>
+        </div>
       </div>
     </section>
 
