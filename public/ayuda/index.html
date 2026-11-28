@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de EkMira</title>
+<meta name="description" content="Cómo usar EkMira: mapa en vivo, historial, geocercas, alertas por correo y reportes.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product help, calm and exact, like the panel itself
+   IDEA the page is the EkMira panel opened as a guided tour: same navy, star gold and mint buttons
+   PICTURE the real panel in a laptop browser with the phone beside it, shown large in every section
+   COLOUR white ground, navy #0c1e3f bands, panel green #138a5e for actions, star gold #f2b63c accent
+   TYPE IBM Plex Sans (the panel's own face) 700 titles, 400 text
+   LAYOUT navy hero with title left and devices right; then sticky index left and sections right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1428);--soft:light-dark(#f3f5f9,#101d36);--ink:light-dark(#0c1e3f,#e8edf6);--mute:light-dark(#4d5b75,#9fb0cc);--line:light-dark(#dfe4ee,#22324f);--navy:#0c1e3f;--green:light-dark(#138a5e,#3fc28d);--mint:light-dark(#dcefe6,#123a2c);--gold:#f2b63c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:var(--green)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.top{background:var(--navy);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.bar img{height:30px;width:auto;filter:brightness(0) invert(1)}
+.bar a{color:#fff;text-decoration:none;font-weight:500;font-size:15px;border:1px solid #ffffff40;border-radius:8px;padding:9px 14px}
+.bar a:hover{background:#ffffff14}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(24px,4vw,56px) 0}
+.hero h1{font-size:clamp(36px,5vw,52px);color:#fff}
+.hero h1 .star{color:var(--gold)}
+.hero p{color:#c9d3e6;font-size:17px;max-width:34em;margin:16px 0 24px}
+.search{display:flex;gap:8px;max-width:420px}
+.search input{flex:1;font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid #ffffff30;background:#ffffff12;color:#fff}
+.search input::placeholder{color:#a9b6cf}
+.search input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.stage{position:relative;padding-bottom:clamp(28px,4vw,56px)}
+.browser{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #ffffff10,0 18px 40px #00000040;border:1px solid var(--line)}
+.browser .chrome{display:flex;align-items:center;gap:6px;background:#e9edf3;padding:8px 10px}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:#c6cdd8}
+.browser .chrome span{margin-left:10px;flex:1;max-width:260px;background:#fff;border-radius:6px;font-size:12px;color:#4d5b75;padding:3px 10px;white-space:nowrap}
+.phone{border:9px solid #10131a;border-radius:34px;overflow:hidden;background:#10131a;box-shadow:0 18px 40px #00000035;width:100%}
+.stage .phone{position:absolute;right:0;bottom:clamp(20px,3vw,40px);width:27%;max-width:190px;border-width:7px;border-radius:26px}
+.stage .browser{width:86%;margin-bottom:48px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:48px 24px}
+.toc{position:sticky;top:20px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.toc a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:500}
+.toc a:hover{background:var(--soft)}
+.toc a.on{background:var(--mint);color:var(--green)}
+.toc a.mod::after{content:" ★";color:var(--gold)}
+section{padding-block:8px 56px;border-bottom:1px solid var(--line);margin-bottom:48px}
+section:last-of-type{border-bottom:0}
+section[hidden]{display:none}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:10px}
+h3{font-size:20px;margin:28px 0 8px}
+.lead{color:var(--mute);font-size:17px;max-width:44em;margin:0 0 24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+.two.wide{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;font-weight:700;font-size:20px;color:var(--green);width:28px;text-align:right}
+b{font-weight:600}
+.ui{display:inline-block;background:var(--mint);color:var(--green);font-weight:600;font-size:14px;padding:1px 8px;border-radius:6px;white-space:nowrap;border:1px solid color-mix(in srgb,var(--green) 35%,transparent)}
+.figs{display:grid;gap:16px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;align-items:start}
+.phones .phone{max-width:240px;margin-inline:auto}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--mute);margin-top:8px;text-align:center}
+.zoom{cursor:zoom-in}
+.note{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:20px;font-size:15px}
+.note b{color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.menu div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.menu .ui{margin-bottom:6px}
+.menu p{margin:0;font-size:15px;color:var(--mute)}
+.speeds{display:grid;gap:6px;margin:12px 0 0;padding:0;list-style:none;font-size:15px}
+.speeds li{display:flex;align-items:center;gap:10px}
+.speeds i{width:26px;height:5px;border-radius:3px;flex:none}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;background:var(--soft)}
+.scroll{overflow-x:auto}
+.mod-card{border:1px solid var(--gold);border-radius:16px;padding:clamp(20px,3vw,32px);background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font-weight:600;font-size:13px;padding:2px 10px;border-radius:20px;margin-bottom:12px}
+.help{background:var(--navy);color:#fff}
+.help .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:48px}
+.help h2{color:#fff}
+.help p{color:#c9d3e6;margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none}
+.btn.wa{background:var(--gold);color:var(--navy)}
+.btn.ml{border:1px solid #ffffff50;color:#fff}
+.btn:hover{filter:brightness(1.06)}
+footer{background:var(--navy);color:#9fb0cc;font-size:14px;border-top:1px solid #ffffff18}
+footer .wrap{padding-block:20px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.empty{display:none;color:var(--mute);padding:24px 0}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:#0c1e3fe6}
+dialog img{max-height:90vh;width:auto;border-radius:10px;margin:auto}
+dialog button{position:fixed;top:14px;right:14px;min-width:44px;min-height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:22px;cursor:pointer}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:24px;padding-top:16px}.toc{position:sticky;top:0;z-index:5;flex-direction:row;overflow-x:auto;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}.toc a{flex:none}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.two,.two.wide{grid-template-columns:minmax(0,1fr)}.help .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stage .phone{width:34%}.bar a{display:none}table{font-size:14px}th,td{padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <img src="img/logo.png" alt="EkMira">
+    <a href="https://app.ekmira.com">Entrar al panel</a>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1>Manual de EkMira<span class="star">.</span></h1>
+      <p>Todo lo que necesitas para ver tus unidades en vivo, revisar sus recorridos, recibir alertas en tu correo y descargar tus reportes. En el celular o en la computadora.</p>
+      <form class="search" id="f"><input id="q" type="search" placeholder="Buscar: geocerca, Excel, alerta…" aria-label="Buscar en el manual"></form>
+    </div>
+    <div class="stage">
+      <div class="browser zoom" data-src="img/04_historial_pc.jpg"><div class="chrome"><i></i><i></i><i></i><span>app.ekmira.com</span></div><img src="img/04_historial_pc.jpg" alt="Historial y repetición en la computadora"></div>
+      <div class="phone zoom" data-src="img/03_mapa.jpg"><img src="img/03_mapa.jpg" alt="Mapa en vivo en el celular"></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" id="toc">
+    <a href="#entrar">Entrar</a>
+    <a href="#menu">El menú</a>
+    <a href="#mapa">Mapa en vivo</a>
+    <a href="#historial">Historial</a>
+    <a href="#geocercas">Geocercas</a>
+    <a href="#alertas">Alertas por correo</a>
+    <a href="#bandeja">Bandeja de alertas</a>
+    <a href="#reportes">Reportes</a>
+    <a href="#cuenta">Tu cuenta</a>
+    <a href="#operacion" class="mod">Operación</a>
+    <a href="#soporte">Soporte</a>
+  </nav>
+
+  <main id="main">
+    <p class="empty" id="empty">No encontramos ese tema. Escríbenos por WhatsApp y te ayudamos.</p>
+
+    <section id="entrar" data-k="entrar acceso iniciar sesión correo contraseña login pantalla de inicio app">
+      <h2>Entrar a EkMira</h2>
+      <p class="lead">Funciona en cualquier computadora, celular o tableta con internet. No necesitas instalar nada.</p>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li>Abre <b>app.ekmira.com</b> en tu navegador (Chrome, Safari o el que uses).</li>
+            <li>Escribe tu <span class="ui">Correo</span> y tu <span class="ui">Contraseña</span>. Te los enviamos al activar tu cuenta.</li>
+            <li>Toca <span class="ui">Entrar</span>.</li>
+          </ol>
+          <div class="note"><b>Tenlo a un toque.</b> En el celular, agrega EkMira a tu pantalla de inicio y se abre como una app. En iPhone está en el botón de compartir, opción "Agregar a inicio". En Android, en el menú del navegador.</div>
+        </div>
+        <figure><div class="phone zoom" data-src="img/01_acceso.jpg" style="max-width:250px;margin:auto"><img src="img/01_acceso.jpg" alt="Pantalla para iniciar sesión"></div></figure>
+      </div>
+    </section>
+
+    <section id="menu" data-k="menú botones opciones modo oscuro luna salir cerrar sesión">
+      <h2>El menú</h2>
+      <p class="lead">Arriba de la pantalla tienes los botones para moverte. En la computadora van en una sola línea; en el celular, uno debajo de otro.</p>
+      <div class="menu">
+        <div><span class="ui">Mapa en vivo</span><p>Dónde está cada unidad en este momento.</p></div>
+        <div><span class="ui">Historial</span><p>Los viajes de un día y la repetición del recorrido.</p></div>
+        <div><span class="ui">Reportes</span><p>Km, viajes, paradas y alertas, para ver o descargar en Excel o CSV.</p></div>
+        <div><span class="ui">Alertas</span><p>Tu bandeja, tus avisos por correo y tus geocercas.</p></div>
+        <div><span class="ui">☾</span><p>Cambia la pantalla a modo claro u oscuro.</p></div>
+        <div><span class="ui">Salir</span><p>Cierra tu sesión.</p></div>
+      </div>
+      <p class="note">Si contrataste el módulo <b>Operación</b>, también verás ese botón. Lo explicamos <a href="#operacion">más abajo</a>.</p>
+    </section>
+
+    <section id="mapa" data-k="mapa en vivo ubicación tiempo real unidades estado sin señal velocidad hoy">
+      <h2>Mapa en vivo</h2>
+      <p class="lead">Todas tus unidades en el mapa, con su posición actualizada en segundos mientras se mueven.</p>
+      <figure class="browser zoom" data-src="img/pc_mapa.jpg"><div class="chrome"><i></i><i></i><i></i><span>app.ekmira.com</span></div><img src="img/pc_mapa.jpg" alt="Mapa de flota y lista de unidades en la computadora"></figure>
+      <div class="two wide" style="margin-top:28px">
+        <div>
+          <ol class="steps">
+            <li>Toca <span class="ui">Mapa en vivo</span>.</li>
+            <li>En el mapa ves cada unidad con su nombre. Usa <b>+</b> y <b>−</b>, o junta y separa los dedos, para acercar.</li>
+            <li>Abajo, en <b>Unidades</b>, está cada una con su <b>Estado</b>, su <b>Velocidad</b> y los km de <b>Hoy</b>. En la computadora también ves la hora de su <b>Última señal</b>.</li>
+            <li>Arriba de todo tienes el resumen: cuántas van <b>En ruta</b>, cuántas tienen señal y el <b>Recorrido hoy</b> de toda la flota.</li>
+          </ol>
+          <div class="note"><b>¿Una unidad dice "Sin señal"?</b> El equipo no ha reportado desde esa hora, por ejemplo si el vehículo está guardado en un lugar sin cobertura. Si pasa más de un día, avísanos para revisarlo.</div>
+        </div>
+        <figure><div class="phone zoom" data-src="img/03_mapa.jpg" style="max-width:260px;margin:auto"><img src="img/03_mapa.jpg" alt="Mapa en vivo en el celular"></div><figcaption>En el celular</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="historial" data-k="historial recorrido viajes repetir reproducir velocidad colores barra de tiempo saltar paradas seguir unidad 6 meses">
+      <h2>Historial y repetición del recorrido</h2>
+      <p class="lead">Todo lo que hizo una unidad en un día: sus viajes, los km y el camino en el mapa, que puedes repetir como un video. Se guarda 6 meses.</p>
+      <figure class="browser zoom" data-src="img/04_historial_pc.jpg"><div class="chrome"><i></i><i></i><i></i><span>app.ekmira.com/historial</span></div><img src="img/04_historial_pc.jpg" alt="Historial con viajes y mapa en la computadora"></figure>
+      <div class="two" style="margin-top:28px">
+        <div>
+          <h3>Ver un día</h3>
+          <ol class="steps">
+            <li>Toca <span class="ui">Historial</span>, elige la <b>Unidad</b> y el <b>Día</b> con las flechas ‹ ›.</li>
+            <li>Arriba ves el resumen: <b>Viajes</b>, <b>Recorrido</b>, tiempo <b>En ruta</b> y la primera salida y última llegada.</li>
+            <li>Debajo, cada viaje con su hora, de dónde a dónde fue, los km y los minutos.</li>
+          </ol>
+          <p style="margin:4px 0 0">El color de la línea te dice qué tan rápido iba:</p>
+          <ul class="speeds">
+            <li><i style="background:#e0a63a"></i>Lento o maniobrando, menos de 15 km/h</li>
+            <li><i style="background:#3cb98a"></i>Ciudad, 15 a 60 km/h</li>
+            <li><i style="background:#5b8def"></i>Carretera, 60 a 90 km/h</li>
+            <li><i style="background:#e5566b"></i>Rápido, más de 90 km/h</li>
+          </ul>
+          <h3>Repetir el recorrido</h3>
+          <ol class="steps">
+            <li>Toca reproducir. La unidad avanza en el mapa y ves la hora y la velocidad de cada momento.</li>
+            <li>Arrastra la barra de tiempo para saltar a una hora. Lo verde es cuando se movió.</li>
+            <li>Elige la velocidad: <span class="ui">10×</span> <span class="ui">60×</span> <span class="ui">300×</span> <span class="ui">1200×</span></li>
+            <li>Con <b>Saltar paradas</b> no esperas los ratos detenida, y con <b>Seguir unidad</b> el mapa la acompaña.</li>
+          </ol>
+          <p class="note"><b>En la computadora:</b> la barra espaciadora reproduce o pausa, y las flechas te mueven un minuto atrás o adelante.</p>
+        </div>
+        <div class="phones">
+          <figure><div class="phone zoom" data-src="img/04_historial_dia.jpg"><img src="img/04_historial_dia.jpg" alt="Resumen y viajes del día"></div><figcaption>Resumen del día</figcaption></figure>
+          <figure><div class="phone zoom" data-src="img/04_historial_reproducir.jpg"><img src="img/04_historial_reproducir.jpg" alt="Repetición con barra de tiempo"></div><figcaption>Repetición</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="geocercas" data-k="geocerca zona círculo polígono dibujar base editar eliminar color">
+      <h2>Geocercas</h2>
+      <p class="lead">Una geocerca es una zona que dibujas en el mapa, como tu base o el área donde deben circular tus unidades. Te sirve para las alertas y para el reporte de Entradas y salidas.</p>
+      <div class="two">
+        <div>
+          <ol class="steps">
+            <li>Toca <span class="ui">Alertas</span> y luego la pestaña <b>Geocercas</b>.</li>
+            <li>Toca <span class="ui">Nuevo círculo</span> o <span class="ui">Nuevo polígono</span>. Para el círculo marca el centro y ajusta el tamaño; para el polígono toca cada esquina.</li>
+            <li>Ponle un <b>Nombre</b> fácil de reconocer y elige un <b>Color</b>.</li>
+            <li>Toca <span class="ui">Guardar</span>. Si no quedó bien, usa <b>Volver a dibujarla</b>.</li>
+          </ol>
+          <p class="note">En la lista ves cada zona con su forma y tamaño, y desde ahí puedes <b>Editar</b> o <b>Eliminar</b>.</p>
+        </div>
+        <div class="phones">
+          <figure><div class="phone zoom" data-src="img/06_geocercas_lista.jpg"><img src="img/06_geocercas_lista.jpg" alt="Lista de geocercas"></div><figcaption>Crear y ver tus zonas</figcaption></figure>
+          <figure><div class="phone zoom" data-src="img/06_geocercas_guardar.jpg"><img src="img/06_geocercas_guardar.jpg" alt="Nombrar y guardar la geocerca"></div><figcaption>Nombre, color y guardar</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="alertas" data-k="alertas correo aviso configurar entrada salida geocerca velocidad ocio horario días no repetir correos activa">
+      <h2>Alertas por correo</h2>
+      <p class="lead">EkMira te avisa a tu correo cuando una unidad hace algo que quieres vigilar.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Alerta</th><th>Te avisa cuando</th></tr></thead>
+        <tbody>
+          <tr><td>Entra a geocerca</td><td>Una unidad entra a una de tus zonas</td></tr>
+          <tr><td>Sale de geocerca</td><td>Una unidad sale de una de tus zonas</td></tr>
+          <tr><td>Exceso de velocidad</td><td>Una unidad rebasa el límite que tú indiques</td></tr>
+          <tr><td>Ocio</td><td>Una unidad está encendida sin moverse más tiempo del que indiques</td></tr>
+        </tbody>
+      </table></div>
+      <div class="two" style="margin-top:28px">
+        <div>
+          <h3>Crear o cambiar una alerta</h3>
+          <ol class="steps">
+            <li>Toca <span class="ui">Alertas</span> y la pestaña <b>Configurar alertas</b>.</li>
+            <li>Elige el <b>Tipo de alerta</b> y, si quieres, cámbiale el <b>Nombre</b>. Abajo aparece qué hace.</li>
+            <li>Completa lo que pide, por ejemplo la <b>Geocerca</b>.</li>
+            <li>En <b>Unidades</b> deja <b>Todas, incluidas las que se agreguen después</b>, o elige algunas.</li>
+            <li>En <b>Cuándo vigilar</b> marca los días y deja <b>Todo el día</b> o pon un horario.</li>
+            <li>En <b>No repetir antes de</b> elige cada cuánto puede llegar el mismo aviso, por ejemplo uno cada 30 min.</li>
+            <li>Escribe los <b>correos que reciben el aviso</b>, separados por coma.</li>
+            <li>Deja marcada <b>Activa</b> y toca <span class="ui">Guardar</span>.</li>
+          </ol>
+          <h3>El correo que te llega</h3>
+          <p style="margin:0">Trae la unidad, la hora de Cancún y la regla que se cumplió. Con <b>Ver en el mapa</b> abres la ubicación y con <b>Abrir la bandeja de alertas</b> entras al panel. Para dejar de recibirla, quita tu correo de esa alerta.</p>
+        </div>
+        <div class="phones">
+          <figure><div class="phone zoom" data-src="img/07_alerta_configurar.jpg"><img src="img/07_alerta_configurar.jpg" alt="Configurar una alerta"></div><figcaption>Configurar</figcaption></figure>
+          <figure><div class="phone zoom" data-src="img/07_alerta_correo.jpg"><img src="img/07_alerta_correo.jpg" alt="Correo de alerta"></div><figcaption>El correo</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="bandeja" data-k="bandeja alertas sin leer todas leída marcar ver recorrido filtros tipo unidad">
+      <h2>Bandeja de alertas</h2>
+      <p class="lead">Todas tus alertas quedan guardadas aquí, aunque no hayas abierto el correo. El botón Alertas del menú te muestra en rojo cuántas tienes sin leer.</p>
+      <figure class="browser zoom" data-src="img/pc_bandeja.jpg"><div class="chrome"><i></i><i></i><i></i><span>app.ekmira.com/alertas</span></div><img src="img/pc_bandeja.jpg" alt="Bandeja de alertas en la computadora"></figure>
+      <div class="two wide" style="margin-top:28px">
+        <ol class="steps">
+          <li>Toca <span class="ui">Alertas</span>; abre en la pestaña <b>Bandeja</b>.</li>
+          <li>Usa <b>Sin leer</b> o <b>Todas</b>, y los filtros <b>Tipo</b> y <b>Unidad</b>, para encontrar una alerta.</li>
+          <li>En cada alerta, <b>Ver recorrido</b> abre el historial de ese momento y <b>Mapa</b> te muestra el lugar.</li>
+          <li>Toca <b>Leída</b> cuando la revises, o <b>Marcar todas como leídas</b> para limpiar la bandeja.</li>
+        </ol>
+        <figure><div class="phone zoom" data-src="img/07_bandeja.jpg" style="max-width:240px;margin:auto"><img src="img/07_bandeja.jpg" alt="Bandeja en el celular"></div><figcaption>En el celular</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="reportes" data-k="reportes excel csv descargar resumen diario distancia viajes paradas entradas salidas periodo mes">
+      <h2>Reportes</h2>
+      <p class="lead">Consulta lo que hizo tu flota en cualquier periodo y descárgalo en Excel o CSV.</p>
+      <figure class="browser zoom" data-src="img/08_reporte_pc.jpg"><div class="chrome"><i></i><i></i><i></i><span>app.ekmira.com/reportes</span></div><img src="img/08_reporte_pc.jpg" alt="Reporte de distancia del mes"></figure>
+      <div class="two wide" style="margin-top:28px">
+        <div>
+          <ol class="steps">
+            <li>Toca <span class="ui">Reportes</span> y elige la <b>Unidad</b>.</li>
+            <li>En <b>Periodo</b> elige <b>Hoy</b>, <b>Ayer</b>, <b>Últimos 7 días</b>, <b>Este mes</b> u <b>Otras fechas</b>.</li>
+            <li>Elige el reporte en las pestañas. Se muestra en pantalla.</li>
+            <li>Para guardarlo toca <span class="ui">Excel</span> o <span class="ui">CSV</span>.</li>
+          </ol>
+          <div class="scroll"><table>
+            <thead><tr><th>Reporte</th><th>Qué muestra</th></tr></thead>
+            <tbody>
+              <tr><td>Resumen diario</td><td>Viajes, km, tiempo en ruta, primera salida y última llegada de cada día</td></tr>
+              <tr><td>Distancia</td><td>Km de la flota, por unidad y por día</td></tr>
+              <tr><td>Viajes</td><td>Cada viaje con su hora, origen, destino, km y duración</td></tr>
+              <tr><td>Paradas</td><td>Dónde y cuánto tiempo estuvo detenida cada unidad</td></tr>
+              <tr><td>Entradas y salidas</td><td>Cuándo entró y salió cada unidad de tus geocercas</td></tr>
+              <tr><td>Alertas</td><td>Las alertas del periodo, por unidad y por tipo</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="figs">
+          <figure><div class="phone zoom" data-src="img/08_reporte_cel.jpg" style="max-width:240px;margin:auto"><img src="img/08_reporte_cel.jpg" alt="Reportes en el celular"></div><figcaption>En el celular</figcaption></figure>
+          <figure class="zoom" data-src="img/08_excel.jpg"><img src="img/08_excel.jpg" alt="Resumen diario abierto en Excel" style="border-radius:10px"><figcaption>Así se ve el Resumen diario en Excel</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="cuenta" data-k="cuenta contraseña usuarios nombre unidad cambiar alta">
+      <h2>Tu cuenta</h2>
+      <p class="lead">Por ahora los cambios de cuenta los hacemos nosotros. Escríbenos desde un contacto autorizado para:</p>
+      <ol class="steps">
+        <li>Cambiar tu contraseña.</li>
+        <li>Cambiar el nombre con el que aparece una unidad.</li>
+        <li>Dar de alta a más personas de tu equipo. EkMira BASE incluye hasta 3 usuarios.</li>
+      </ol>
+    </section>
+
+    <section id="operacion" data-k="operación módulo servicios detectados no-show km con pasajeros vacíos llegadas salidas hoteles">
+      <div class="mod-card">
+        <span class="tag">Módulo adicional</span>
+        <h2>EkMira Operación</h2>
+        <p class="lead">Se contrata aparte de la BASE. EkMira reconoce solo los servicios que hizo cada unidad, sin que nadie los capture.</p>
+        <div class="two wide">
+          <ul style="margin:0;padding-left:20px">
+            <li><b>Llegadas y salidas:</b> servicios aeropuerto a hotel y hotel a aeropuerto, y cuántos quedan por confirmar.</li>
+            <li><b>Km con pasajeros y km vacíos:</b> cuánto del recorrido fue con servicio y cuánto en regresos.</li>
+            <li><b>Servicios detectados:</b> la lista del día con hora, tipo, hotel y terminal.</li>
+            <li><b>Posibles no-shows:</b> la hora de llegada, los minutos de espera y la salida, con el mapa como evidencia.</li>
+            <li><b>Puntos de servicio sin nombre:</b> lugares donde se subió o bajó gente; les pones nombre con <b>Dar de alta</b>.</li>
+          </ul>
+          <figure><div class="phone zoom" data-src="img/05_operacion.jpg" style="max-width:230px;margin:auto"><img src="img/05_operacion.jpg" alt="Resumen de Operación"></div></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="help" id="soporte" data-k="soporte ayuda whatsapp correo horario contacto" style="margin:0;padding:0;border:0">
+  <div class="wrap">
+    <div>
+      <h2>¿Te atoraste? Escríbenos.</h2>
+      <p>Lunes a viernes de 9:00 a 18:00 y sábado de 9:00 a 14:00, hora de Cancún.<br>WhatsApp 998 242 4394 · contacto@ekmira.com</p>
+    </div>
+    <div class="btns">
+      <a class="btn wa" href="https://wa.me/529982424394?text=Hola%2C%20necesito%20ayuda%20con%20EkMira">WhatsApp</a>
+      <a class="btn ml" href="mailto:contacto@ekmira.com">Correo</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 EkMira · Cancún, Quintana Roo</span><span>Las placas en las capturas aparecen difuminadas.</span></div></footer>
+
+<dialog id="dlg"><button id="x" aria-label="Cerrar">×</button><img id="big" alt=""></dialog>
+
+<script>
+{
+  const dlg = document.getElementById('dlg'), big = document.getElementById('big');
+  document.querySelectorAll('.zoom').forEach(el => el.addEventListener('click', () => {
+    big.src = el.dataset.src; big.alt = el.querySelector('img')?.alt || '';
+    try { dlg.showModal(); } catch (e) { window.open(el.dataset.src); }
+  }));
+  document.getElementById('x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  const links = [...document.querySelectorAll('#toc a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-30% 0px -60% 0px' });
+  secs.forEach(s => s && io.observe(s));
+
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const q = document.getElementById('q'), empty = document.getElementById('empty');
+  const run = () => {
+    const v = norm(q.value.trim()); let n = 0;
+    secs.forEach((s, i) => {
+      if (!s || s.id === 'soporte') return;
+      const hit = !v || norm(s.dataset.k + ' ' + s.textContent).includes(v);
+      s.hidden = !hit; links[i].style.display = hit ? '' : 'none'; if (hit) n++;
+    });
+    empty.style.display = n ? 'none' : 'block';
+  };
+  q.addEventListener('input', run);
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault(); run();
+    const first = secs.find(s => s && !s.hidden && s.id !== 'soporte'); first?.scrollIntoView();
+  });
+}
+</script>
+</body>
+</html>
