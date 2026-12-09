@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EkMira · GPS para tu flotilla, en tu celular</title>
-<meta name="description" content="GPS para flotillas hecho en Cancún: ubicación en tiempo real, historial, geocercas, alertas a tu correo y reportes en Excel, desde el celular o la computadora. Y además, no-shows con evidencia y km con pasajeros.">
+<meta name="description" content="GPS para flotillas hecho en Cancún: ubicación en tiempo real, historial de 6 meses, geocercas, alertas a tu correo, aviso de posible choque y reportes en Excel. Bloqueo de motor opcional. Equipo 4G e instalación incluidos.">
 <meta name="theme-color" content="#0B1E3F">
 <meta property="og:title" content="EkMira · GPS para tu flotilla, en tu celular">
-<meta property="og:description" content="Ubicación en tiempo real, historial, geocercas, alertas por correo y reportes en Excel. Y lo que ningún GPS te dice: no-shows con evidencia y km vacíos.">
+<meta property="og:description" content="Todo lo que ya tienes con tu GPS, más aviso de posible choque, bloqueo de motor y, muy pronto, control de combustible y jornada de choferes. Hecho en Cancún.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ekmira.com/">
 <meta name="facebook-domain-verification" content="oo5wgsj0usjkz0hqt1tvb4bi1rgitu" />
@@ -46,6 +46,12 @@ p{margin:0}
 .btn.gold:disabled{opacity:.7;cursor:wait}
 .btn.ghost{min-height:44px;padding:0 18px;font-weight:600;font-size:15px;background:transparent;color:var(--bone);border:1px solid var(--edge)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.teal{background:var(--teal);color:var(--navy)}
+.btn.teal:hover{background:#3CC5BD}
+.btn.line{background:transparent;color:var(--bone);border:1px solid var(--edge);font-weight:600}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ctas small{flex-basis:100%;font-size:13.5px;color:var(--on-navy-2)}
 
 /* nav */
 .nav{background:var(--navy);color:var(--bone)}
@@ -175,7 +181,21 @@ section.block{padding:88px 0}
 .stat span{color:var(--ink-2);font-size:15px}
 
 /* modules */
-.mods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod-card .price{font-size:14px;font-weight:600;color:var(--navy)}
+.law{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:22px;display:flex;gap:16px;align-items:flex-start}
+.law .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--navy);display:flex;align-items:center;justify-content:center}
+.law b{font-family:Sora,sans-serif;font-size:17px;display:block;margin-bottom:4px}
+.law p{color:var(--ink-2);font-size:15px}
+.prices{margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prices div{background:var(--navy-2);border:1px solid var(--edge);border-radius:16px;padding:14px 16px}
+.prices div.fund{border-color:var(--gold)}
+.prices small{display:block;font-size:12.5px;color:var(--on-navy-2)}
+.prices strong{font-family:Sora,sans-serif;font-size:26px;color:var(--bone)}
+.prices strong em{font-style:normal;font-size:14px;font-weight:500;color:var(--on-navy-2)}
+.fine{font-size:12.5px;color:#8C96AB;margin-top:14px}
+.side{display:flex;flex-direction:column;gap:18px}
+.side .or{font-size:14px;color:var(--on-navy-2);border-top:1px solid var(--edge);padding-top:16px}
 .mod-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .mod-card.hl{border:2px solid var(--teal)}
 .mod-card b{font-family:Sora,sans-serif;font-size:18px}
@@ -216,6 +236,9 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
   .mods{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
+  .prices{grid-template-columns:1fr}
+}
+@media (max-width:640px){
   .nav nav a.link{display:none}
   .pains,.mods,.proof .wrap{grid-template-columns:1fr}
   .full .two{grid-template-columns:1fr}
@@ -240,10 +263,11 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
   <div class="wrap">
     <a class="wordmark" href="/" aria-label="EkMira, inicio">Ek<svg class="apos" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 Q56 44 98 50 Q56 56 50 98 Q44 56 2 50 Q44 44 50 2Z" fill="#F4B942"/></svg>Mira</a>
     <nav aria-label="Principal">
-      <a class="link" href="#operacion">Lo que nadie te dice</a>
       <a class="link" href="#resuelve">Qué resuelve</a>
       <a class="link" href="#modulos">Módulos</a>
-      <a class="btn ghost" href="#fundadores">Unirme a la lista</a>
+      <a class="link" href="#precios">Precios</a>
+      <a class="link" href="/ayuda">Ayuda</a>
+      <a class="btn ghost" href="https://app.ekmira.com">Entrar</a>
     </nav>
   </div>
 </header>
@@ -258,32 +282,29 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
   </div>
   <div class="wrap">
     <div class="hero-copy on-dark">
-      <span class="pill dark" style="align-self:flex-start"><span class="dot"></span>Hecho en Cancún · Primeras instalaciones en diciembre</span>
+      <span class="pill dark" style="align-self:flex-start"><span class="dot"></span>Hecho en Cancún · Ya disponible</span>
       <h1>Toda tu flotilla, <em>en la palma de tu mano.</em></h1>
       <p class="lead">El GPS que sí usas: ves dónde está cada unidad, por dónde anduvo y si salió de su zona, desde el celular o la computadora. Equipo 4G e instalación incluidos.</p>
       <ul class="feats">
         <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Ubicación en tiempo real</li>
-        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Historial y repetición del recorrido</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Historial de 6 meses y repetición</li>
         <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Geocercas: zonas que tú dibujas</li>
         <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Alertas a tu correo</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Aviso de posible choque</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Uso fuera de horario</li>
         <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Reportes en Excel</li>
         <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>En tu celular y tu computadora</li>
       </ul>
 
-      <form class="quick" data-waitlist data-source="hero" novalidate>
-        <div class="row">
-          <label class="sr-only" for="hero-email">Correo de trabajo</label>
-          <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
-          <button class="btn gold" type="submit">Quiero ser de los primeros</button>
-        </div>
-        <div class="hp" aria-hidden="true"><label for="hero-web">No llenar</label><input id="hero-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" name="consent" required> <span>Acepto que EkMira use mi correo para avisarme del lanzamiento, según su <a href="/privacidad.html">aviso de privacidad</a>.</span></label>
-        <p class="msg" role="status" aria-live="polite"></p>
-      </form>
+      <div class="ctas">
+        <a class="btn teal" href="https://wa.me/529982424394?text=Hola%2C%20vi%20ekmira.com%20y%20quiero%20ver%20una%20demo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Agenda una demo por WhatsApp</a>
+        <a class="btn line" href="#precios">Ver precios</a>
+        <small>Agenda una demo y ve el panel en vivo. Lunes a viernes 9 a 18 h y sábado 9 a 14 h.</small>
+      </div>
 
       <div class="chips">
-        <span>Y además: <strong>no-shows con evidencia</strong> y <strong>km con pasajeros</strong></span>
-        <a href="#operacion">Ver lo que ningún GPS te dice ↓</a>
+        <span>Y además: <strong>bloqueo de motor</strong>, <strong>combustible</strong> y <strong>jornada de choferes</strong></span>
+        <a href="#modulos">Ver módulos ↓</a>
       </div>
     </div>
 
@@ -322,7 +343,7 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
           <span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#7A5300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
           <span><small>Alerta en tu correo · 14:32</small><b>La unidad 07 salió de la zona Base Cancún</b></span>
         </div>
-        <div class="xls" aria-hidden="true"><span class="ic">XLS</span><span>Reporte de distancia<small>Noviembre · 3 unidades</small></span></div>
+        <div class="xls" aria-hidden="true"><span class="ic">XLS</span><span>Reporte de distancia<small>Este mes · 3 unidades</small></span></div>
       </div>
     </div>
   </div>
@@ -332,7 +353,7 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
 <section class="block op" id="operacion" aria-labelledby="op-title">
   <div class="wrap grid">
     <div class="copy">
-      <span class="pill today" style="align-self:flex-start">Lo que ningún GPS te dice</span>
+      <span class="pill today" style="align-self:flex-start">Para transporte turístico · módulo aparte</span>
       <h2 id="op-title">Mira lo que tu flotilla <em>no te está contando.</em></h2>
       <p>Además del GPS, EkMira Operación revisa cada recorrido y detecta solo lo que te cuesta dinero, sin que nadie capture nada.</p>
       <ul class="list">
@@ -341,7 +362,7 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
         <li><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0E7C76" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><b>Servicios detectados solos</b>La hoja del chofer contra lo que de verdad hizo la unidad.</span></li>
       </ul>
       <div class="chips" style="margin-top:6px">
-        <span style="background:var(--white);border:1px solid var(--line)"><strong style="color:var(--teal-ink)">96%</strong> de servicios detectados en piloto real</span>
+        <span style="background:var(--white);border:1px solid var(--line)"><strong style="color:var(--teal-ink)">97%</strong> de servicios detectados en piloto real</span>
         <span style="background:var(--white);border:1px solid var(--line)"><strong style="color:var(--teal-ink)">0</strong> capturas manuales</span>
       </div>
     </div>
@@ -392,6 +413,30 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
     </div>
 
     <div class="pains" aria-live="polite">
+      <article class="pain" data-aud="turismo duenos renta logistica">
+        <div class="who"><span>Toda flotilla</span><span class="pill today">Disponible hoy</span></div>
+        <h3>Te enteras del exceso de velocidad por la multa.</h3>
+        <p>Tú pones el límite. Si una unidad lo rebasa, sale de su zona, se para mucho tiempo o se queda sin señal en movimiento, te llega el aviso a tu correo.</p>
+        <span class="mod">EkMira BASE</span>
+      </article>
+      <article class="pain" data-aud="turismo duenos renta logistica">
+        <div class="who"><span>Toda flotilla</span><span class="pill today">Disponible hoy</span></div>
+        <h3>Chocaron y te enteraste horas después.</h3>
+        <p>El equipo detecta el golpe o un frenón brusco y te manda el aviso de posible choque con la ubicación, para que llames al chofer de inmediato.</p>
+        <span class="mod">EkMira BASE</span>
+      </article>
+      <article class="pain" data-aud="duenos renta">
+        <div class="who"><span>Dueños de unidades · Renta</span><span class="pill today">Disponible hoy</span></div>
+        <h3>Tu camioneta trabaja de noche y tú ni enterado.</h3>
+        <p>Te avisa cuando la unidad se mueve fuera del horario que tú pones. Ideal si la rentas o se la dejas al chofer.</p>
+        <span class="mod">EkMira BASE · alerta de uso fuera de horario</span>
+      </article>
+      <article class="pain" data-aud="duenos renta logistica turismo">
+        <div class="who"><span>Dueños · Renta · Logística</span><span class="pill today">Disponible hoy</span></div>
+        <h3>La unidad no regresó y no puedes hacer nada.</h3>
+        <p>La detienes desde el panel. Solo el dueño, con doble confirmación. Nunca apaga el motor en movimiento: la unidad ya no vuelve a arrancar hasta que tú lo liberes.</p>
+        <span class="mod">EkMira Bloqueo</span>
+      </article>
       <article class="pain" data-aud="turismo">
         <div class="who"><span>Transporte turístico</span><span class="pill today">Disponible hoy · piloto</span></div>
         <h3>El pasajero no llegó y la agencia no te quiere pagar.</h3>
@@ -411,40 +456,34 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
         <span class="mod">EkMira Operación</span>
       </article>
       <article class="pain" data-aud="turismo duenos renta logistica">
-        <div class="who"><span>Toda flotilla</span><span class="pill today">Detección disponible hoy</span></div>
-        <h3>Te enteras del exceso de velocidad por la multa.</h3>
-        <p>Detecta exceso de velocidad, paradas largas, unidades sin señal y entradas y salidas de zonas. Avisos por correo a finales de noviembre.</p>
-        <span class="mod">Alerts &amp; Events</span>
+        <div class="who"><span>Toda flotilla</span><span class="pill soon">Desde el 1 de enero</span></div>
+        <h3>El tanque baja más de lo que se maneja.</h3>
+        <p>Tu chofer toma foto del ticket, la IA lo lee y EkMira lo cruza con el GPS: te avisa si la unidad no estaba en la gasolinera a esa hora o si cargaron más de lo que cabe en el tanque. Sin sensor nuevo.</p>
+        <span class="mod">EkMira Combustible</span>
       </article>
-      <article class="pain" data-aud="duenos renta">
-        <div class="who"><span>Dueños de unidades · Renta</span><span class="pill soon">Próximamente</span></div>
-        <h3>Tu camioneta trabaja de noche y tú ni enterado.</h3>
-        <p>Te avisa cuando la unidad se mueve fuera de horario o sin servicios asignados. Ideal si la rentas o se la dejas al chofer.</p>
-        <span class="mod">Alerts &amp; Events · uso fuera de horario</span>
+      <article class="pain" data-aud="turismo duenos renta logistica">
+        <div class="who"><span>Toda flotilla</span><span class="pill soon">Desde el 1 de enero</span></div>
+        <h3>En 2027 tienes que registrar la jornada de tus choferes, y en papel no cuenta.</h3>
+        <p>El chofer checa entrada y salida desde su celular y EkMira junta las horas manejando, con el motor encendido sin moverse y en espera, en un reporte por chofer.</p>
+        <span class="mod">EkMira Jornada</span>
       </article>
       <article class="pain" data-aud="turismo">
         <div class="who"><span>Transporte turístico</span><span class="pill soon">Próximamente</span></div>
         <h3>"¿Dónde está mi transporte?", veinte veces al día.</h3>
         <p>Tu pasajero recibe un enlace con tu marca y ve en cuántos minutos llega su unidad y quién es su chofer.</p>
-        <span class="mod">EkMira Connect</span>
+        <span class="mod">EkMira Llegada</span>
       </article>
       <article class="pain" data-aud="turismo duenos renta logistica">
         <div class="who"><span>Toda flotilla</span><span class="pill soon">Próximamente</span></div>
         <h3>El seguro o la verificación vencieron y nadie se dio cuenta.</h3>
         <p>Recordatorios antes de que venzan licencias, seguros, tarjeta de circulación y verificación de cada unidad.</p>
-        <span class="mod">Documentos y cumplimiento</span>
+        <span class="mod">EkMira Documentos</span>
       </article>
       <article class="pain" data-aud="duenos turismo logistica">
         <div class="who"><span>Dueños · Turismo · Logística</span><span class="pill soon">Próximamente</span></div>
         <h3>No sabes quién es tu mejor chofer.</h3>
         <p>Una calificación de manejo por chofer para premiar a los buenos y capacitar a los demás.</p>
-        <span class="mod">Driver Score</span>
-      </article>
-      <article class="pain later" data-aud="duenos renta logistica">
-        <div class="who"><span>Dueños · Renta · Logística</span><span class="pill dev">Más adelante</span></div>
-        <h3>El tanque baja más de lo que se maneja.</h3>
-        <p>Con un sensor de combustible, EkMira detecta cargas y bajadas de diésel o gasolina que no cuadran con los km recorridos.</p>
-        <span class="mod">Fuel Management</span>
+        <span class="mod">EkMira Choferes</span>
       </article>
     </div>
   </div>
@@ -454,11 +493,11 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
   <div class="wrap">
     <div class="intro">
       <h2 id="proof-title">No es una promesa: ya funciona</h2>
-      <p class="sub">Piloto en una unidad de transporte turístico en Cancún, del 27 de octubre al 6 de noviembre de 2026.</p>
+      <p class="sub">Piloto en una flota de traslados de Cancún, todos los días desde el 19 de octubre de 2026.</p>
     </div>
-    <div class="stat"><strong>96%</strong><span>de los servicios detectados automáticamente</span></div>
-    <div class="stat"><strong>11 días</strong><span>de operación real, llegadas y salidas de aeropuerto</span></div>
-    <div class="stat"><strong>0</strong><span>capturas manuales del chofer o del despacho</span></div>
+    <div class="stat"><strong>97%</strong><span>de los servicios detectados solos (63 de 65)</span></div>
+    <div class="stat"><strong>0</strong><span>no-shows falsos: los 2 detectados fueron reales</span></div>
+    <div class="stat"><strong>4.9 s</strong><span>entre posiciones con la unidad en movimiento</span></div>
   </div>
 </section>
 
@@ -467,33 +506,52 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
     <div class="head">
       <span class="pill today">Arma tu plan</span>
       <h2 id="mod-title">Empiezas con el GPS. Sumas solo lo que necesitas.</h2>
+      <p>Todo lo que ya tienes con tu GPS, más lo que tu flotilla no te está contando. Los módulos se contratan aparte, solo sobre la BASE.</p>
+    </div>
+    <div class="law">
+      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#F4B942" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <div>
+        <b>Desde 2027, el registro de jornada es electrónico.</b>
+        <p>La reforma a la Ley Federal del Trabajo pide registrar de forma electrónica la entrada y salida de cada trabajador a partir del 1 de enero de 2027. EkMira Jornada estará disponible desde el 1 de enero y lo ajustaremos a los lineamientos de la STPS en cuanto se publiquen.</p>
+      </div>
     </div>
     <div class="mods">
-      <div class="mod-card hl"><b>EkMira Track</b><span class="d">La base: ubicación en vivo, historial, geocercas y reportes en Excel, en celular y computadora.</span><span class="pill today">La base · diciembre</span></div>
-      <div class="mod-card"><b>EkMira Operación</b><span class="d">Servicios detectados, km vacíos, hoja contra GPS, no-shows.</span><span class="pill today">Disponible hoy · piloto</span></div>
-      <div class="mod-card"><b>Alerts &amp; Events</b><span class="d">Velocidad, paradas, sin señal, zonas. Uso fuera de horario, próximamente.</span><span class="pill today">Detección hoy</span></div>
-      <div class="mod-card"><b>AI Intelligence</b><span class="d">ETA inteligente y priorización de alertas.</span><span class="pill dev">En desarrollo</span></div>
+      <div class="mod-card hl"><b>EkMira BASE</b><span class="d">Ubicación en tiempo real, historial de 6 meses con repetición, geocercas, alertas a tu correo (velocidad, zonas, paradas, fuera de horario, posible choque), reportes en Excel y hasta 3 usuarios. Equipo 4G, instalación y capacitación incluidos.</span><span class="price">Desde $320 + IVA por unidad al mes</span><span class="pill today">Disponible hoy</span></div>
+      <div class="mod-card"><b>EkMira Bloqueo</b><span class="d">Detén una unidad desde el panel. Solo el dueño, con doble confirmación y con la unidad detenida. Si el equipo falla, la unidad arranca normal.</span><span class="price">$450 + IVA por unidad, pago único</span><span class="pill today">Disponible hoy</span></div>
+      <div class="mod-card"><b>EkMira Operación</b><span class="d">Para transporte turístico: servicios detectados solos, no-shows con evidencia, km con pasajeros y km vacíos, hoja del chofer contra GPS.</span><span class="pill today">Disponible hoy · piloto</span></div>
+      <div class="mod-card"><b>EkMira Combustible</b><span class="d">Foto del ticket leída con IA y cruzada con el GPS. Te avisa de cargas que no cuadran y te dice cuánto gasta cada unidad. Sin sensor nuevo.</span><span class="pill soon">Desde el 1 de enero</span></div>
+      <div class="mod-card"><b>EkMira Jornada</b><span class="d">Entrada y salida desde el celular del chofer, horas manejando, motor encendido sin moverse y espera, con reporte por chofer en PDF y Excel.</span><span class="pill soon">Desde el 1 de enero</span></div>
+      <div class="mod-card"><b>EkMira WhatsApp</b><span class="d">Los mismos avisos que hoy te llegan al correo, directo a tu WhatsApp.</span><span class="pill soon">Próximamente</span></div>
     </div>
     <div class="next">
       <strong>Y lo que viene:</strong>
-      <span class="chip">Connect</span><span class="chip">Notificaciones WhatsApp</span><span class="chip">Driver App</span><span class="chip">Documentos</span><span class="chip">Driver Score</span><span class="chip">Dispatch</span><span class="chip">Fuel Management</span>
+      <span class="chip">EkMira Llegada · seguimiento para pasajeros</span><span class="chip">EkMira Documentos · vencimientos</span><span class="chip">EkMira Choferes · calificación de manejo</span><span class="chip">EkMira Despacho · qué unidad mandar</span>
     </div>
   </div>
 </section>
 
-<section class="founders" id="fundadores" aria-labelledby="founders-title">
+<section class="founders" id="precios" aria-labelledby="founders-title">
   <div class="wrap">
     <div class="box">
       <div>
-        <span class="pill solid">Programa de Clientes Fundadores</span>
-        <h2 id="founders-title">Lugares limitados para las primeras flotillas</h2>
-        <p class="lead">Precio especial de fundador, instalación acompañada y voz directa en los siguientes módulos.</p>
+        <span class="pill solid">Plan Fundador · quedan 2 lugares</span>
+        <h2 id="founders-title">$320 + IVA por unidad al mes. Para siempre.</h2>
+        <p class="lead">Precio fijo mientras tu suscripción siga activa, firmando antes del 31 de diciembre de 2026.</p>
+        <div class="prices">
+          <div class="fund"><small>Plan Fundador</small><strong>$320 <em>+ IVA al mes</em></strong><small>Instalación $700 + IVA · mínimo 6 meses</small></div>
+          <div><small>Plan normal</small><strong>$350 <em>+ IVA al mes</em></strong><small>Instalación $1,000 + IVA · mínimo 3 meses</small></div>
+        </div>
         <ul>
-          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Precio especial de fundador</li>
-          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Instalación y configuración acompañada</li>
-          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Voz directa en los siguientes módulos</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Equipo 4G en comodato, con SIM y datos incluidos</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Instalación en Cancún y capacitación de 1 hora</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Sin depósito. Sin contratos largos.</li>
+          <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#1FB5AC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Fundador: unidades nuevas a $320 durante el primer año</li>
         </ul>
+        <p class="fine">Precios más IVA. Plan Fundador con plazo mínimo de 6 meses; precio vigente mientras la suscripción siga activa. Sujeto a disponibilidad. Módulos con precio aparte.</p>
       </div>
+      <div class="side">
+      <a class="btn teal" href="https://wa.me/529982424394?text=Hola%2C%20vi%20ekmira.com%20y%20me%20interesa%20el%20Plan%20Fundador" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>Apartar mi lugar por WhatsApp</a>
+      <p class="or">¿Prefieres que te escribamos? Déjanos tu correo.</p>
       <form class="full on-dark" data-waitlist data-source="fundadores" novalidate>
         <label class="l" for="f-email">Correo de trabajo</label>
         <input id="f-email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
@@ -511,10 +569,11 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
           </div>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-web">No llenar</label><input id="f-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <label class="consent"><input type="checkbox" name="consent" required> <span>Acepto que EkMira use mi correo para avisarme del lanzamiento, según su <a href="/privacidad.html">aviso de privacidad</a>.</span></label>
-        <button class="btn gold" type="submit">Apartar mi lugar</button>
+        <label class="consent"><input type="checkbox" name="consent" required> <span>Acepto que EkMira use mi correo para contactarme sobre EkMira, según su <a href="/privacidad.html">aviso de privacidad</a>.</span></label>
+        <button class="btn gold" type="submit">Quiero que me contacten</button>
         <p class="msg" role="status" aria-live="polite"></p>
       </form>
+      </div>
     </div>
   </div>
 </section>
@@ -524,8 +583,10 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
   <div class="wrap">
     <span class="wordmark">Ek<svg class="apos" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 Q56 44 98 50 Q56 56 50 98 Q44 56 2 50 Q44 44 50 2Z" fill="#F4B942"/></svg>Mira</span>
     <span>Fleet Intelligence · Cancún, México</span>
-    <span><a href="mailto:contacto@ekmira.com">contacto@ekmira.com</a> · <a href="/privacidad.html">Aviso de privacidad</a></span>
-    <span class="note">© 2026 EkMira, marca operada por Ivan Marco Witz De la Cruz. Lo que no dice "Disponible hoy" está en desarrollo; las fechas pueden cambiar.</span>
+    <span><a href="https://wa.me/529982424394" target="_blank" rel="noopener">WhatsApp 998 242 4394</a> · <a href="mailto:contacto@ekmira.com">contacto@ekmira.com</a></span>
+    <span><a href="/ayuda">Ayuda</a> · <a href="https://app.ekmira.com">Entrar al panel</a> · <a href="/privacidad.html">Aviso de privacidad</a></span>
+    <span class="note">Atención: lunes a viernes 9:00 a 18:00 y sábado 9:00 a 14:00 (hora de Cancún).</span>
+    <span class="note">© 2026 EkMira, marca operada por Ivan Marco Witz De la Cruz. Lo que dice "Próximamente" o "Desde el 1 de enero" está en desarrollo; las fechas pueden cambiar.</span>
   </div>
 </footer>
 
@@ -574,7 +635,7 @@ footer .note{flex-basis:100%;font-size:13px;color:#8C96AB}
         .then(function (res) {
           if (res.ok) {
             msg.className = 'msg ok';
-            msg.textContent = res.d.already ? 'Ya estabas en la lista. Te avisamos en cuanto abramos.' : '¡Listo! Estás en la lista. Te escribimos antes que a nadie.';
+            msg.textContent = res.d.already ? 'Ya teníamos tu correo. Te escribimos pronto.' : '¡Listo! Te escribimos pronto.';
             form.reset();
           } else {
             msg.className = 'msg err'; msg.textContent = res.d.error || 'No pudimos guardar tu correo. Intenta de nuevo.';
